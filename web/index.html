@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <meta name="description" content="Maxichen Web-System – vorbereitete Informationsoberflächen.">
+    <title>Maxichen</title>
+    <link rel="stylesheet" href="./site.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="https://maxichen.de/" aria-label="Maxichen Startseite">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>maxichen<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Bereiche"></nav>
+      <form class="logout-form" id="logout-form" method="post" action="/logout" hidden>
+        <button type="submit">Abmelden</button>
+      </form>
+    </header>
+
+    <main id="app" class="page-shell" aria-live="polite">
+      <p class="loading">Maxichen wird geladen …</p>
+    </main>
+
+    <footer class="site-footer">
+      <span>Maxichen Web-System</span>
+      <span>Vorbereitung · Backend nicht verbunden</span>
+    </footer>
+  </body>
+</html>

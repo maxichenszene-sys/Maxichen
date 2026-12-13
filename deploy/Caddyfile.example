@@ -1,0 +1,35 @@
+# Draft only. Do not activate until the server, existing proxy, DNS, backend
+# protocols, and upstreams have been verified and the user approves deployment.
+#
+# Set each variable to the verified upstream URL, including its scheme:
+#   MAXICHEN_UPSTREAM=http://<verified-host>:<verified-port>
+#   ADMIN_MAXICHEN_UPSTREAM=http://<verified-host>:<verified-port>
+#   PRIVATEBOT_MAXICHEN_UPSTREAM=http://<verified-host>:<verified-port>
+#   CODE_MAXICHEN_UPSTREAM=http://<verified-host>:<verified-port>
+#   WORLD_MAXICHEN_UPSTREAM=http://<verified-host>:<verified-port>
+#
+# These values are examples of the required format, not confirmed service
+# protocols. Keep the actual host values in a deployment environment file that
+# is not committed to a public repository.
+
+maxichen.de {
+	reverse_proxy {$MAXICHEN_UPSTREAM}
+}
+
+admin.maxichen.de {
+	respond "Admin service unavailable until authenticated backend is configured." 503
+	# After the admin backend enforces authentication, replace respond with:
+	# reverse_proxy {$ADMIN_MAXICHEN_UPSTREAM}
+}
+
+privatebot.maxichen.de {
+	reverse_proxy {$PRIVATEBOT_MAXICHEN_UPSTREAM}
+}
+
+code.maxichen.de {
+	reverse_proxy {$CODE_MAXICHEN_UPSTREAM}
+}
+
+world.maxichen.de {
+	reverse_proxy {$WORLD_MAXICHEN_UPSTREAM}
+}

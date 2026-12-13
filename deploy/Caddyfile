@@ -1,0 +1,29 @@
+maxichen.de {
+	reverse_proxy 127.0.0.1:7777 {
+		header_up X-Forwarded-For {remote_ip}
+	}
+}
+
+admin.maxichen.de {
+	reverse_proxy 127.0.0.1:5663 {
+		header_up X-Forwarded-For {remote_ip}
+	}
+}
+
+privatebot.maxichen.de {
+	reverse_proxy 127.0.0.1:1910 {
+		header_up X-Forwarded-For {remote_ip}
+	}
+}
+
+code.maxichen.de {
+	reverse_proxy 127.0.0.1:2521 {
+		header_up X-Forwarded-For {remote_ip}
+	}
+}
+
+world.maxichen.de {
+	reverse_proxy 127.0.0.1:1716 {
+		header_up X-Forwarded-For {remote_ip}
+	}
+}

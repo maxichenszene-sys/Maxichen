@@ -1,0 +1,48 @@
+{
+  "name": "onimaibasev3",
+  "version": "2.0.0",
+  "description": "OnimaiBase WhatsApp Multi-Session Base mit aktuellem @neelegirly-Stack, Welcome-System, Owner-/Session-Commands und zentraler maxichn.js-Logik.",
+  "private": true,
+  "main": "maxichn.js",
+  "type": "module",
+  "scripts": {
+    "start": "node maxichn.js",
+    "dev": "node --watch maxichn.js",
+    "web:start": "node server.js",
+    "test:web": "node --test web-auth.test.js",
+    "build": "node --check maxichn.js",
+    "test": "node --test smoke.test.js",
+    "pm2:start": "pm2 start ecosystem.config.js --only OnimaiBaseV3",
+    "pm2:restart": "pm2 restart OnimaiBaseV3",
+    "pm2:stop": "pm2 delete OnimaiBaseV3"
+  },
+  "keywords": [
+    "Onimai",
+    "Maxichen",
+    "WhatsApp",
+    "Baileys",
+    "Multi-Session",
+    "wa-api",
+    "OnimaiBase"
+  ],
+  "author": "maxichen",
+  "license": "MIT",
+  "dependencies": {
+    "@neelegirly/baileys": "^2.5.1",
+    "@neelegirly/libsignal": "1.0.28",
+    "@neelegirly/wa-api": "^1.10.1",
+    "bcrypt": "^6.0.0",
+    "boxen": "^8.0.1",
+    "chalk": "^5.4.1",
+    "dotenv": "^17.2.3",
+    "lowdb": "^7.0.1",
+    "pm2": "^6.0.8",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  }
+}
